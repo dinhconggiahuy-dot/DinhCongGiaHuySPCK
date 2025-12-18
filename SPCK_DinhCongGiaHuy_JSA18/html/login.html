@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đăng nhập</title>
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <main class="container" role="main">
+    <h1>Đăng nhập</h1>
+
+    <form id="loginForm" autocomplete="on" novalidate>
+      <label for="username">Tài khoản hoặc email</label>
+      <input id="username" name="username" type="text" required placeholder="Nhập tài khoản hoặc email">
+
+      <label for="password">Mật khẩu</label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="password" name="password" type="password" required minlength="6" placeholder="Mật khẩu" style="flex:1">
+        <button type="button" id="togglePwd" title="Hiện/ẩn mật khẩu">👁️</button>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;margin-top:8px">
+        <input id="remember" type="checkbox"> Ghi nhớ tài khoản
+      </label>
+
+      <div id="loginMsg" class="login-msg" aria-live="polite" hidden></div>
+
+      <div class="actions" style="margin-top:12px">
+        <button type="submit" class="btn-primary">Đăng nhập</button>
+        <button type="button" id="registerBtn" class="btn-secondary">Đăng ký</button>
+      </div>
+    </form>
+
+    <div class="footer">© Your App</div>
+  </main>
+
+  <script src="../js/login.js"></script>
+</body>
+</html>

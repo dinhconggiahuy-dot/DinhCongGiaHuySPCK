@@ -1,0 +1,89 @@
+/* CSS nạp tiền đơn giản – đúng cấp độ JSA B12 */
+
+:root{
+  --primary:#2563eb;
+  --success:#16a34a;
+}
+
+body{
+  font-family: "Segoe UI", sans-serif;
+  background:#f5f7fa;
+  padding:20px;
+  max-width:480px;
+  margin:auto;
+}
+
+.topup-card{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.08);
+}
+
+h1{ font-size:20px; margin-bottom:16px; }
+
+.current-balance{
+  background:#fef9c3;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:16px;
+}
+.current-balance .amount{
+  font-size:22px;
+  font-weight:700;
+  color:#b45309;
+}
+
+label{ font-weight:600; display:block; margin-top:10px; }
+
+input{
+  width:100%;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  margin-top:6px;
+  font-size:16px;
+}
+input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 4px rgba(37,99,235,0.4);
+}
+
+.btn-primary{
+  width:100%;
+  margin-top:16px;
+  padding:12px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.btn-primary:hover{
+  background:#1e4fc9;
+}
+
+.btn-secondary{
+  width:100%;
+  margin-top:8px;
+  padding:12px;
+  background:#eee;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.btn-secondary:hover{
+  background:#e0e0e0;
+}
+
+.topup-msg{
+  background:#dcfce7;
+  color:#166534;
+  padding:10px;
+  margin-top:14px;
+  border-radius:8px;
+  font-weight:600;
+  display:none;
+}
+.topup-msg.show{ display:block; }

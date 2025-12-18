@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nạp tiền</title>
+    <link rel="stylesheet" href="../css/naptien.css">
+</head>
+
+<body>
+
+<div class="topup-card">
+    <h1>Nạp tiền</h1>
+
+    <div class="current-balance">
+        <p>Số dư hiện tại:</p>
+        <div id="bal" class="amount">0 ₫</div>
+    </div>
+
+    <label for="amt">Nhập số tiền muốn nạp</label>
+    <input id="amt" type="number" placeholder="100000">
+
+    <button id="btnAdd" class="btn-primary">Nạp tiền</button>
+    <button id="backBtn" class="btn-secondary">Quay lại</button>
+
+    <div id="msg" class="topup-msg">Đã nạp!</div>
+</div>
+
+<script src="../js/naptien.js"></script>
+
+</body>
+</html>
+

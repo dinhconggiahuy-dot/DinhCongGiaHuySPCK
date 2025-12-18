@@ -1,0 +1,98 @@
+/* Styles cho trang giỏ hàng */
+:root{
+  --brand:#2563eb;
+  --muted:#6b7280;
+  --card:#fff;
+}
+.cart-page{ display:flex; gap:20px; padding:28px 16px; align-items:flex-start; }
+.products{ flex:1 1 60%; }
+.cart{ width:360px; background:var(--card); padding:16px; border-radius:12px; box-shadow:0 10px 30px rgba(16,24,40,0.06); border:1px solid rgba(16,24,40,0.04); }
+
+.product-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+.product{ display:flex; gap:10px; background:linear-gradient(180deg,#fff,#fbfdff); padding:10px; border-radius:10px; align-items:center; border:1px solid rgba(16,24,40,0.03); }
+.product img{ width:68px; height:68px; object-fit:cover; border-radius:8px; }
+.product .meta{ flex:1; display:flex; flex-direction:column; gap:6px; }
+.product .price{ color:var(--brand); font-weight:700; font-size:14px; }
+.add-to-cart{ justify-self:end; padding:6px 8px; border-radius:8px; background:var(--brand); color:#fff; border:0; cursor:pointer; font-weight:700; }
+
+.cart h2{ margin:0 0 10px; font-size:18px; color:#111; }
+.empty{ color:var(--muted); padding:18px; text-align:center; border:1px dashed rgba(16,24,40,0.06); border-radius:8px; }
+
+.cart-items{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; max-height:420px; overflow:auto; }
+.cart-item{ display:flex; gap:10px; align-items:center; padding:8px; border-radius:8px; background:linear-gradient(180deg,#fff,#fbfdff); border:1px solid rgba(16,24,40,0.03); }
+.cart-item .title{ flex:1; font-weight:700; font-size:14px; }
+.cart-item .meta{ display:flex; gap:8px; align-items:center; }
+.qty{ display:inline-flex; align-items:center; gap:6px; background:#f1f5f9; padding:4px 6px; border-radius:8px; }
+.qty button{ background:transparent; border:0; cursor:pointer; font-weight:700; color:var(--brand); width:28px; height:28px; border-radius:6px; }
+.item-price{ font-weight:800; color:var(--brand); min-width:80px; text-align:right; }
+
+.cart-summary{ margin-top:12px; }
+.cart-summary .line{ display:flex; justify-content:space-between; padding:6px 0; color:var(--muted); }
+.cart-summary .total{ font-size:18px; color:#111; }
+.cart-actions{ display:flex; gap:8px; margin-top:10px; }
+.btn{ padding:8px 10px; border-radius:8px; border:0; cursor:pointer; font-weight:700; }
+.btn-primary{ background:linear-gradient(90deg,var(--brand),#1e40af); color:#fff; }
+.btn-secondary{ background:#f1f5f9; color:#334155; border:1px solid rgba(16,24,40,0.04); }
+
+.cart-msg{ margin-top:10px; padding:8px 10px; border-radius:8px; background:linear-gradient(90deg,#ecfccb,#bbf7d0); color:#064e3b; font-weight:700; text-align:center; }
+
+/* back button đẹp cho trang giỏ hàng */
+.back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border:1px solid rgba(16,24,40,0.06);
+  color:var(--brand, #2563eb);
+  font-weight:800;
+  box-shadow:0 8px 22px rgba(16,24,40,0.06);
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+  margin-right:12px;
+  color:#fff
+}
+
+/* icon lớn, màu nổi */
+.back-btn .back-icon{
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background: linear-gradient(90deg,#fff,#f3f9ff);
+  color:var(--brand, #2563eb);
+  font-weight:900;
+  box-shadow:0 6px 18px rgba(37,99,235,0.06);
+  transform:translateY(0.5px);
+}
+
+/* text style */
+.back-btn .back-text{
+  font-size:14px;
+  color:#0f172a;
+}
+
+/* hover / active */
+.back-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 18px 48px rgba(16,24,40,0.10);
+  opacity:0.98;
+}
+.back-btn:active{ transform:translateY(-1px); }
+
+/* responsive: ẩn chữ khi hẹp màn hình */
+@media (max-width:680px){
+  .back-btn{ padding:8px 10px; gap:6px; }
+  .back-btn .back-text{ display:none; }
+}
+
+/* đảm bảo header-actions vẫn cân bằng */
+.header-actions{ margin-left:auto; display:flex; align-items:center; gap:10px; }
+
+/* responsive */
+@media (max-width:900px){
+  .cart-page{ flex-direction:column; }
+  .cart{ width:100%; }
+}
