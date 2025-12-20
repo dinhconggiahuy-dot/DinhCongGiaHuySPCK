@@ -8,12 +8,20 @@
 </head>
 
 <body>
+<script src="../js/menufood.js"></script>
+
+<main>
+
+    <div id="product-list"></div>
+    <div id="product-detail"></div>
+</main>
+
 
 <header class="site-header">
 
     <button class="menu-toggle" aria-label="Mở menu">☰</button>
 
-    <div class="l  ogo">JDFOOD</div>
+    <div class="logo">JDFOOD</div>
 
     <nav class="nav" aria-label="Main navigation">
         <a href="home.html" class="nav-link active">Trang chủ</a>
@@ -37,4 +45,9 @@
         </a>
     </div>
 
+
 </header>
+
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="YVcEn-NAVgHpOo7Uhg6qJ";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>

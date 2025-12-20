@@ -2,18 +2,14 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JDFOOD</title>
+    <title>JDFOOD - Nước uống</title>
     <link rel="stylesheet" href="../css/home.css">
 </head>
-
 <body>
 
 <header class="site-header">
 
-    <button class="menu-toggle" aria-label="Mở menu">☰</button>
-
-    <div class="l  ogo">JDFOOD</div>
+        <div class="logo">JDFOOD</div>
 
     <nav class="nav" aria-label="Main navigation">
         <a href="home.html" class="nav-link active">Trang chủ</a>
@@ -38,3 +34,19 @@
     </div>
 
 </header>
+
+
+
+<main class="content">
+    <h1>🥤 Menu Nước Uống</h1>
+
+    <div id="product-list"></div>
+    <div id="product-detail"></div>
+</main>
+<script src="../js/menudrink.js"></script>
+
+</body>
+</html>
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="YVcEn-NAVgHpOo7Uhg6qJ";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>

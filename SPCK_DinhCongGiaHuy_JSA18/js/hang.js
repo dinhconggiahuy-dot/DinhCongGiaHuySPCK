@@ -1,22 +1,40 @@
+/****************************************************
+ * IIFE – HÀM TỰ CHẠY
+ * → Chạy ngay khi load trang
+ * → Tránh làm bẩn biến global
+ ****************************************************/
 (() => {
+
+  /* ================= CẤU HÌNH CHUNG ================= */
+
+  // Key dùng để lưu giỏ hàng trong sessionStorage
   const KEY = 'cart.items';
+
+  // Hàm viết gọn cho document.querySelector
   const q = sel => document.querySelector(sel);
 
-  const productList = q('#productList');
-  const cartItems = q('#cartItems');
-  const cartEmpty = q('#cartEmpty');
-  const cartSummary = q('#cartSummary');
-  const subTotal = q('#subTotal');
-  const total = q('#totalAmount');
-  const clearBtn = q('#clearCart');
-  const checkoutBtn = q('#checkout');
-  const cartMsg = q('#cartMsg');
+  /* ================= LẤY CÁC PHẦN TỬ DOM ================= */
 
-  // HIỂN THỊ SỐ DƯ VÍ
+  const productList = q('#productList');   // danh sách sản phẩm
+  const cartItems = q('#cartItems');       // danh sách món trong giỏ
+  const cartEmpty = q('#cartEmpty');       // text "giỏ hàng trống"
+  const cartSummary = q('#cartSummary');   // tổng tiền
+  const subTotal = q('#subTotal');         // tạm tính
+  const total = q('#totalAmount');         // tổng cộng
+  const clearBtn = q('#clearCart');        // nút xóa tất cả
+  const checkoutBtn = q('#checkout');      // nút thanh toán
+  const cartMsg = q('#cartMsg');            // thông báo trạng thái
+
+  /* ================= SỐ DƯ VÍ ================= */
+
   const balanceText = document.getElementById("balance");
 
-  function formatVN(n){ return n.toLocaleString("vi-VN") + " ₫"; }
+  // Format tiền VN
+  function formatVN(n){
+    return n.toLocaleString("vi-VN") + " ₫";
+  }
 
+  // Load số dư từ sessionStorage
   function loadBalance() {
     const bal = Number(sessionStorage.getItem("balance") || 0);
     if (balanceText) balanceText.textContent = formatVN(bal);
@@ -24,25 +42,42 @@
 
   loadBalance();
 
-  // GIỎ HÀNG
-  const fmt = n => n.toLocaleString('vi-VN') + ' ₫';
-  const load = () => JSON.parse(sessionStorage.getItem(KEY) || '[]');
+  /* ================= GIỎ HÀNG ================= */
 
+  // Format tiền
+  const fmt = n => n.toLocaleString('vi-VN') + ' ₫';
+
+  // Lấy giỏ hàng từ sessionStorage
+  const load = () =>
+    JSON.parse(sessionStorage.getItem(KEY) || '[]');
+
+  // Phát sự kiện khi giỏ hàng thay đổi (đếm số lượng)
   function dispatchCartChanged(items){
     try {
-      const count = (items || load()).reduce((s,i)=>s + (i.qty||0), 0);
-      window.dispatchEvent(new CustomEvent('cart:changed', { detail: { count } }));
+      const count = (items || load())
+        .reduce((sum, item) => sum + (item.qty || 0), 0);
+
+      window.dispatchEvent(
+        new CustomEvent('cart:changed', {
+          detail: { count }
+        })
+      );
     } catch(e){}
   }
 
+  // Lưu giỏ hàng
   const save = items => {
     sessionStorage.setItem(KEY, JSON.stringify(items));
     dispatchCartChanged(items);
   };
 
+  /* ================= RENDER GIỎ HÀNG ================= */
+
   const render = () => {
     const items = load();
     cartItems.innerHTML = '';
+
+    // Nếu giỏ hàng trống
     if (!items.length) {
       cartEmpty.style.display = '';
       cartSummary.hidden = true;
@@ -55,6 +90,7 @@
 
     let subtotal = 0;
 
+    // Render từng sản phẩm
     items.forEach(it => {
       subtotal += it.price * it.qty;
 
@@ -71,7 +107,7 @@
             <button class="inc">+</button>
           </div>
           <div class="item-price">${fmt(it.price * it.qty)}</div>
-          <button class="btn btn-secondary remove" title="Xóa">✕</button>
+          <button class="btn btn-secondary remove">✕</button>
         </div>
       `;
 
@@ -84,6 +120,8 @@
     dispatchCartChanged(items);
   };
 
+  /* ================= THÊM SẢN PHẨM ================= */
+
   const add = (id, name, price) => {
     const items = load();
     const p = items.find(x => x.id === id);
@@ -95,6 +133,8 @@
     render();
     flash('Đã thêm vào giỏ');
   };
+
+  /* ================= TĂNG / GIẢM SỐ LƯỢNG ================= */
 
   const changeQty = (id, delta) => {
     const items = load();
@@ -110,6 +150,8 @@
     render();
   };
 
+  /* ================= XÓA ================= */
+
   const remove = id => {
     save(load().filter(x => x.id !== id));
     render();
@@ -121,13 +163,17 @@
     flash('Đã xóa tất cả');
   };
 
+  /* ================= THANH TOÁN ================= */
+
   const checkout = () => {
     const items = load();
     if (!items.length) return flash('Giỏ hàng trống');
 
-    // CHUYỂN TRANG THANH TOÁN
+    // Chuyển sang trang thanh toán
     window.location.href = 'thanhtoan.html';
   };
+
+  /* ================= THÔNG BÁO ================= */
 
   const flash = txt => {
     if (!cartMsg) return alert(txt);
@@ -137,10 +183,12 @@
     cartMsg.classList.add('show');
 
     setTimeout(() => {
-      cartMsg.classList.remove('show');
       cartMsg.hidden = true;
+      cartMsg.classList.remove('show');
     }, 3000);
   };
+
+  /* ================= CHỐNG XSS ================= */
 
   const escape = s =>
     String(s).replace(/[&<>"']/g, m => ({
@@ -151,7 +199,9 @@
       "'":'&#39;'
     }[m]));
 
-  // EVENTS
+  /* ================= EVENTS ================= */
+
+  // Click thêm vào giỏ
   productList && productList.addEventListener('click', e => {
     const btn = e.target.closest('.add-to-cart');
     if (!btn) return;
@@ -160,6 +210,7 @@
     add(p.dataset.id, p.dataset.name, Number(p.dataset.price));
   });
 
+  // Click tăng / giảm / xóa
   cartItems && cartItems.addEventListener('click', e => {
     const li = e.target.closest('.cart-item');
     if (!li) return;
@@ -174,5 +225,7 @@
   clearBtn && clearBtn.addEventListener('click', clearAll);
   checkoutBtn && checkoutBtn.addEventListener('click', checkout);
 
+  // Render khi load trang
   render();
+
 })();
